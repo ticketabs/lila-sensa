@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lila-sensa"
+version = "0.2.0"
+description = "Standalone CPU-first Audiovisual Intelligence & C11 Perception Accelerator"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "AGPL-3.0-only"}
+authors = [{name = "TicketLabs (Harboria Labs)"}]
+dependencies = ["numpy", "Pillow"]
+
+[project.optional-dependencies]
+detection = ["onnxruntime"]
+speech = ["pyrnnoise"]
+all = ["onnxruntime", "pyrnnoise"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"sensa.native" = ["*.c", "*.h", "Makefile", "*.so"]
